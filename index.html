@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V2007 – GOLDEN DIVINE ETERNAL EMPEROR | Sổ Công Đức & Phước Đức</title>
+<style>
+:root{--bg:#f5f2e9;--ink:#24251f;--muted:#6e7168;--gold:#a77b24;--line:#e6dfcf;--green:#18734b;--red:#a83b37;--card:#fffdf8}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#f8f5ec,#eee8d9);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}header{padding:34px 18px 26px;text-align:center;background:#24251f;color:#fff;border-bottom:4px solid var(--gold)}header .mark{font-size:28px;color:#e7c778}h1{font-family:Georgia,serif;font-size:clamp(25px,5vw,38px);margin:6px 0}header p{margin:0;color:#ddd4bd}.wrap{max-width:1120px;margin:24px auto;padding:0 16px}.notice{padding:12px 15px;border:1px solid #e6d7ad;background:#fff8e5;border-radius:12px;color:#665323;margin-bottom:18px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 7px 24px #4738170b}.panel h2{font-size:19px;margin:0 0 16px;font-family:Georgia,serif}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}label{font-weight:650;font-size:13px;color:#55584f}input,select,textarea{width:100%;border:1px solid #d8d2c4;border-radius:9px;padding:11px;background:#fff;color:var(--ink);font:inherit;min-width:0}input:focus,select:focus,textarea:focus{outline:2px solid #c8a75b;outline-offset:1px}.amount{font-variant-numeric:tabular-nums}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}button{border:0;border-radius:9px;padding:11px 16px;font:700 14px system-ui;cursor:pointer;background:#282a23;color:white}button:hover{filter:brightness(1.1)}button.gold{background:var(--gold)}button.light{background:#eee9dc;color:#34352e}button.danger{background:#8e3733}.totals{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.total{border-radius:12px;padding:15px;background:#f4f0e5;border:1px solid var(--line)}.total span{display:block;color:var(--muted);font-size:13px}.total strong{display:block;font-size:clamp(19px,3vw,27px);overflow-wrap:anywhere;margin-top:4px}.total.plus strong{color:var(--green)}.total.minus strong{color:var(--red)}.logs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.loghead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.loghead h2{margin:0}.loghead .count{font-size:12px;color:var(--muted)}.entry{border:1px solid var(--line);border-left:4px solid var(--green);border-radius:10px;padding:11px;margin:9px 0;background:#fff}.entry.minus{border-left-color:var(--red)}.entry strong{display:block;overflow-wrap:anywhere}.entry small{color:var(--muted);display:block}.entry .value{font-weight:800;margin-top:5px;color:var(--green)}.entry.minus .value{color:var(--red)}.empty{color:#888;text-align:center;padding:22px 8px;border:1px dashed var(--line);border-radius:10px}.foot{text-align:center;color:var(--muted);font-size:12px;padding:24px 0 32px}.msg{margin-top:12px;font-weight:650;min-height:22px}.msg.bad{color:var(--red)}.msg.good{color:var(--green)}@media(max-width:760px){.grid,.logs{grid-template-columns:1fr}.fields{grid-template-columns:1fr 1fr}}@media(max-width:430px){.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:15px}}
+
+.login-screen{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:linear-gradient(145deg,#1e211d,#393326);}
+.login-screen[hidden]{display:none!important;}
+.login-card{width:min(100%,430px);background:#fffdf8;border:1px solid #c5a45b;border-radius:20px;padding:26px;box-shadow:0 24px 80px #0007;text-align:center}
+.login-card .crown{font-size:34px;color:var(--gold)}.login-card h2{font-family:Georgia,serif;margin:8px 0}.login-card p{color:var(--muted);margin:0 0 18px}.login-card input{text-align:center;letter-spacing:2px}.login-error{color:var(--red);min-height:24px;margin-top:10px;font-weight:650}
+.menu-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}.menu-bar strong{font-family:Georgia,serif;font-size:18px}.menu-bar button{padding:8px 13px}
+
+/* Fantasy heaven / LED menu theme */
+.login-screen{
+  overflow:hidden;
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 50% 110%,rgba(255,220,130,.30),transparent 34%),
+    radial-gradient(ellipse at 15% 18%,rgba(61,219,255,.22),transparent 32%),
+    radial-gradient(ellipse at 85% 22%,rgba(194,105,255,.24),transparent 34%),
+    linear-gradient(145deg,#080d2b 0%,#17104b 42%,#071d3b 72%,#090b22 100%);
+}
+.login-screen:before,.login-screen:after{
+  content:"";position:absolute;inset:-35%;z-index:-1;pointer-events:none;
+  background:conic-gradient(from 0deg,transparent 0 22%,rgba(75,225,255,.10) 27%,transparent 34% 55%,rgba(213,137,255,.12) 62%,transparent 70% 100%);
+  filter:blur(28px);animation:heavenRotate 28s linear infinite;
+}
+.login-screen:after{background:radial-gradient(circle,rgba(255,255,255,.9) 0 1px,transparent 2px);background-size:68px 68px;opacity:.24;animation:starDrift 32s linear infinite;filter:none}
+.heaven-rays{position:absolute;inset:0;pointer-events:none;opacity:.6;background:repeating-linear-gradient(112deg,transparent 0 9%,rgba(111,227,255,.035) 9.2% 9.5%,transparent 10% 18%);mask-image:linear-gradient(to bottom,black,transparent 90%)}
+.login-card{
+  position:relative;width:min(100%,460px);padding:clamp(24px,5vw,38px);
+  color:#fff;border:1px solid rgba(170,226,255,.65);border-radius:26px;
+  background:linear-gradient(145deg,rgba(18,29,75,.88),rgba(35,17,78,.82) 55%,rgba(8,40,68,.88));
+  box-shadow:0 0 12px #4bdcff88,0 0 36px #8a56ff66,0 0 90px #36cfff33,inset 0 0 28px #7deaff12;
+  backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);
+  animation:cardGlow 4s ease-in-out infinite alternate;
+}
+.heaven-emblem{font-size:58px;line-height:1;color:#ffe8a1;text-shadow:0 0 8px #fff,0 0 20px #ffd66e,0 0 42px #8beaff;animation:emblemPulse 3s ease-in-out infinite}
+.heaven-kicker{margin-top:10px;font-size:11px;letter-spacing:4px;color:#9beaff;text-shadow:0 0 12px #56dfff}
+.login-card h2{font-size:clamp(29px,7vw,39px);letter-spacing:3px;color:#fff4c8;text-shadow:0 0 8px #ffe6a0,0 0 22px #d39aff;margin:10px 0 2px}
+.login-card .heaven-subtitle{margin:0 0 12px;color:#c9edff;letter-spacing:2px;font-weight:700;font-size:13px;text-shadow:0 0 12px #4adfff}
+.heaven-divider{display:flex;align-items:center;gap:12px;color:#ffe9a7;margin:17px 0 20px}
+.heaven-divider:before,.heaven-divider:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#7deaff,#ffe5a0)}
+.login-card label{display:block;color:#c9eaff;letter-spacing:1.5px;font-size:11px;margin-bottom:8px}
+.login-card input{color:#fff;background:rgba(5,13,43,.72);border:1px solid #78dfff;border-radius:12px;box-shadow:inset 0 0 12px #4cdfff18,0 0 12px #47cfff33;letter-spacing:2px}
+.login-card input::placeholder{color:#a9b9d9;letter-spacing:1px}
+.login-card input:focus{outline:2px solid #ffe5a0;box-shadow:0 0 0 4px #66dfff22,0 0 22px #64dfff88}
+.heaven-login{color:#171337!important;background:linear-gradient(100deg,#ffe8a0,#9feaff 48%,#d5a8ff)!important;border:1px solid #fff4ca!important;box-shadow:0 0 12px #6feaff,0 0 28px #b77aff88;text-shadow:0 1px #fff8;letter-spacing:1.5px}
+.heaven-login:hover{filter:brightness(1.13);box-shadow:0 0 18px #fff,0 0 36px #6feaff}
+.heaven-foot{margin-top:18px;color:#9bbbe8;font-size:9px;letter-spacing:2px}
+.login-error{color:#ffb8c5}
+.menu-bar{padding:13px 16px;border:1px solid #9b83d9;border-radius:15px;background:linear-gradient(100deg,#151d4b,#30205f,#123e59);color:#fff;box-shadow:0 0 14px #66cfff55,inset 0 0 16px #b88aff22}
+.menu-bar strong{color:#fff0b9;text-shadow:0 0 10px #ffd66e}
+.menu-bar button{box-shadow:0 0 10px #7ceaff66}
+@keyframes heavenRotate{to{transform:rotate(360deg)}}
+@keyframes starDrift{to{transform:translate3d(34px,-28px,0)}}
+@keyframes cardGlow{from{box-shadow:0 0 12px #4bdcff77,0 0 34px #8a56ff55,0 0 70px #36cfff22,inset 0 0 28px #7deaff10}to{box-shadow:0 0 20px #4bdcffaa,0 0 48px #b06dff77,0 0 100px #36cfff44,inset 0 0 36px #7deaff20}}
+@keyframes emblemPulse{50%{transform:scale(1.08);filter:brightness(1.3)}}
+@media(prefers-reduced-motion:reduce){.login-screen:before,.login-screen:after,.login-card,.heaven-emblem{animation:none}}
+
+
+/* ULTRA celestial LED graphics for the full application interior */
+body{
+  background:
+    radial-gradient(ellipse at 12% 5%,rgba(80,190,255,.18),transparent 30%),
+    radial-gradient(ellipse at 88% 12%,rgba(185,100,255,.17),transparent 32%),
+    linear-gradient(145deg,#080d28 0%,#10163c 48%,#071d35 100%);
+  color:#eef5ff;
+}
+header{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 120%,rgba(255,211,120,.24),transparent 48%),
+    linear-gradient(110deg,#11163d,#30205d 48%,#0b3851);
+  border-bottom:2px solid #8beaff;
+  box-shadow:0 0 16px #54dfff88,0 8px 36px #8c61ff33;
+}
+header:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 15%,rgba(125,234,255,.10) 48%,transparent 78%);
+  animation:headerShimmer 7s ease-in-out infinite alternate;
+}
+header .mark{color:#ffe7a0;text-shadow:0 0 10px #ffe6a0,0 0 24px #75dcff}
+header h1{color:#fff0c1;text-shadow:0 0 10px #ffe3a0,0 0 24px #9a7cff}
+header p{color:#c7eaff}
+.wrap{position:relative}
+.notice{
+  color:#e7e1ff;background:linear-gradient(110deg,rgba(27,43,91,.92),rgba(48,29,88,.88));
+  border:1px solid #7c9cff;box-shadow:0 0 14px #6c8cff44,inset 0 0 16px #a68cff12;
+}
+.panel{
+  color:#edf4ff;
+  background:linear-gradient(145deg,rgba(17,30,69,.96),rgba(29,24,70,.96) 55%,rgba(9,48,66,.96));
+  border:1px solid rgba(117,220,255,.65);
+  box-shadow:0 0 10px #50dfff55,0 0 28px #9a68ff22,inset 0 0 22px #8ddfff0c;
+  position:relative;overflow:hidden;
+}
+.panel:before{
+  content:"";position:absolute;left:12%;right:12%;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,#a7f2ff,#ffe8a0,#d2a5ff,transparent);
+  box-shadow:0 0 12px #7ceaff;
+}
+.panel h2{color:#ffe9ae;text-shadow:0 0 9px #d69aff66}
+label{color:#c9eaff}
+input,select,textarea{
+  color:#f5f5ff;background:rgba(5,13,40,.78);
+  border:1px solid #658ed0;box-shadow:inset 0 0 10px #4bdcff10;
+}
+input::placeholder,textarea::placeholder{color:#8799bd}
+input:focus,select:focus,textarea:focus{
+  outline:1px solid #ffe6a0;border-color:#8beaff;
+  box-shadow:0 0 0 3px #7deaff22,0 0 16px #64dfff77;
+}
+button{
+  color:#f5f4ff;background:linear-gradient(110deg,#263d79,#51337c);
+  border:1px solid #8bcfff;box-shadow:0 0 10px #63cfff55;
+  transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;
+}
+button:hover{transform:translateY(-1px);box-shadow:0 0 16px #76e5ff99,0 0 26px #a678ff55}
+button.gold{
+  color:#171331;background:linear-gradient(105deg,#ffe7a0,#8deaff 52%,#d5a5ff);
+  border:1px solid #fff0bd;box-shadow:0 0 12px #65dfff99,0 0 24px #bd8aff55;
+}
+button.light{color:#e9e7ff;background:linear-gradient(110deg,#25345f,#42316d);border-color:#827bd1}
+button.danger{color:#fff;background:linear-gradient(110deg,#762e59,#a13e54);border-color:#ff9dbb}
+.total{
+  background:linear-gradient(140deg,rgba(17,47,73,.95),rgba(49,31,83,.95));
+  border:1px solid #6bcfff;box-shadow:inset 0 0 18px #6edfff12,0 0 12px #5ddfff33;
+}
+.total span{color:#b9d8f3}
+.total.plus strong{color:#8dffdb;text-shadow:0 0 12px #37dca5}
+.total.minus strong{color:#ffb4c7;text-shadow:0 0 12px #ff648f}
+.entry{
+  color:#eef4ff;background:linear-gradient(120deg,#142b50,#29234f);
+  border:1px solid #496d9e;border-left:4px solid #63e9c0;
+  box-shadow:0 0 10px #51dfff22;
+}
+.entry.minus{border-left-color:#ff779f}
+.entry small{color:#b7c9e6}
+.entry .value{color:#8dffdb;text-shadow:0 0 8px #39dba7}
+.entry.minus .value{color:#ffb4c7;text-shadow:0 0 8px #ff648f}
+.empty{color:#aebfdf;border-color:#5478a5;background:#0c1c3b66}
+.loghead .count{color:#a9c8e8}
+.foot{color:#9cb8dc}
+.msg.good{color:#8dffdb}.msg.bad{color:#ff9fb7}
+@keyframes headerShimmer{from{transform:translateX(-18%);opacity:.35}to{transform:translateX(18%);opacity:.9}}
+@media(prefers-reduced-motion:reduce){header:after,button{animation:none;transition:none}}
+
+
+/* Horizontal LED marquee */
+.ultra-ticker{
+  position:relative;overflow:hidden;isolation:isolate;
+  width:100%;margin:0 0 18px;padding:12px 0;
+  border:1px solid rgba(132,226,255,.78);border-radius:13px;
+  background:linear-gradient(100deg,rgba(11,25,66,.96),rgba(49,26,91,.96),rgba(8,48,68,.96));
+  box-shadow:0 0 12px #56dfff77,0 0 28px #9c6aff44,inset 0 0 16px #7beaff18;
+}
+.ultra-ticker:before,.ultra-ticker:after{
+  content:"";position:absolute;z-index:2;top:0;bottom:0;width:28px;pointer-events:none
+}
+.ultra-ticker:before{left:0;background:linear-gradient(90deg,#111b45,transparent)}
+.ultra-ticker:after{right:0;background:linear-gradient(270deg,#102044,transparent)}
+.ticker-track{display:flex;width:max-content;animation:ultraMarquee 27s linear infinite}
+.ticker-track span{
+  flex:none;white-space:nowrap;padding-right:8px;
+  color:#fff0b9;font-weight:800;font-size:13px;letter-spacing:1.8px;
+  text-shadow:0 0 7px #ffe8a0,0 0 15px #6bdfff,0 0 24px #a66aff;
+}
+.ultra-ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes ultraMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker-track{animation:none;transform:none}.ultra-ticker{overflow-x:auto}.ticker-track span{white-space:normal}}
+
+
+/* V10 Ultra Divine Celestial version lighting */
+.version-ultra{
+  display:inline-block;margin:13px auto 0;padding:8px 15px;
+  border:1px solid rgba(133,231,255,.78);border-radius:999px;
+  color:#ffe8a1;font-size:clamp(10px,2.3vw,13px);font-weight:900;
+  letter-spacing:1.3px;
+  background:linear-gradient(100deg,rgba(27,35,91,.78),rgba(74,32,105,.7),rgba(12,63,83,.78));
+  box-shadow:0 0 10px #f7d77999,0 0 18px #58dfff88,0 0 28px #a66aff66;
+  text-shadow:0 0 7px #ffe7a0,0 0 14px #61e6ff,0 0 22px #b878ff;
+  animation:versionPulse 2.8s ease-in-out infinite alternate;
+}
+.version-ultra span{
+  color:#fff;text-shadow:0 0 7px #fff,0 0 15px #ffe16b,0 0 23px #57dfff,0 0 30px #b36cff;
+  animation:versionTextGlow 2s ease-in-out infinite alternate;
+}
+@keyframes versionPulse{
+  from{filter:brightness(.92);box-shadow:0 0 8px #f7d77966,0 0 14px #58dfff66,0 0 20px #a66aff44}
+  to{filter:brightness(1.2);box-shadow:0 0 15px #f7d779bb,0 0 27px #58dfffaa,0 0 38px #a66aff88}
+}
+@keyframes versionTextGlow{
+  from{opacity:.85;text-shadow:0 0 5px #fff,0 0 10px #ffe16b,0 0 16px #57dfff}
+  to{opacity:1;text-shadow:0 0 8px #fff,0 0 18px #ffe16b,0 0 25px #57dfff,0 0 32px #b36cff}
+}
+@media(prefers-reduced-motion:reduce){.version-ultra,.version-ultra span{animation:none}}
+
+
+/* V11 GOLDEN DIVINE: gold metallic shimmer across menu and full website */
+:root{
+  --bg:#211707;--ink:#fff1bd;--muted:#d7bd7d;--gold:#f2c75c;
+  --line:#9d762b;--green:#9dffce;--red:#ffb1a8;--card:#35250b;
+}
+body{
+  color:#fff0bd;
+  background:
+    radial-gradient(ellipse at 15% 4%,rgba(255,213,91,.22),transparent 30%),
+    radial-gradient(ellipse at 88% 12%,rgba(255,174,35,.18),transparent 32%),
+    linear-gradient(145deg,#120d05 0%,#332108 48%,#171006 100%);
+}
+header{
+  background:
+    radial-gradient(ellipse at 50% 120%,rgba(255,235,160,.28),transparent 48%),
+    linear-gradient(110deg,#241504,#775016 48%,#2c1b06);
+  border-bottom:2px solid #ffe18a;
+  box-shadow:0 0 18px #ffcf55aa,0 8px 38px #d88b2e55;
+}
+header:after{
+  background:linear-gradient(115deg,transparent 8%,rgba(255,242,190,.18) 48%,transparent 84%);
+}
+header .mark,header h1{
+  color:#fff0b0;
+  text-shadow:0 0 8px #fff4c4,0 0 18px #ffc94d,0 0 34px #d98518;
+}
+header p{color:#f4dba0}
+.version-ultra{
+  color:#fff0ae!important;
+  border-color:#ffe18a!important;
+  background:linear-gradient(100deg,rgba(77,47,5,.9),rgba(142,91,13,.86),rgba(61,38,5,.9))!important;
+  box-shadow:0 0 12px #ffda69,0 0 26px #e89b2f99,0 0 42px #fff0a044!important;
+  text-shadow:0 0 8px #fff1b7,0 0 17px #ffbf3e,0 0 26px #e58b1b!important;
+}
+.version-ultra span{
+  color:#fff!important;
+  text-shadow:0 0 8px #fff,0 0 16px #ffe27b,0 0 28px #e99b27!important;
+}
+.ultra-ticker{
+  border-color:#f6d477;
+  background:linear-gradient(100deg,#2c1b05,#755018,#3a2406);
+  box-shadow:0 0 13px #f4c85eaa,0 0 28px #d68a2f66,inset 0 0 16px #ffe7a018;
+}
+.ticker-track span{
+  color:#fff0b7;
+  text-shadow:0 0 7px #fff0b0,0 0 15px #ffca4e,0 0 24px #d98518;
+}
+.ultra-ticker:before{background:linear-gradient(90deg,#2d1b05,transparent)}
+.ultra-ticker:after{background:linear-gradient(270deg,#2d1b05,transparent)}
+.panel{
+  color:#fff0c4;
+  background:linear-gradient(145deg,rgba(55,36,8,.98),rgba(83,53,10,.97) 55%,rgba(39,27,7,.98));
+  border:1px solid rgba(255,211,105,.8);
+  box-shadow:0 0 12px #e6aa3d66,0 0 28px #ffdb7840,inset 0 0 22px #ffe7a00c;
+}
+.panel:before{
+  background:linear-gradient(90deg,transparent,#fff0b0,#ffc64e,#fff0b0,transparent);
+  box-shadow:0 0 14px #ffcf57;
+}
+.panel h2,label{color:#ffe4a0;text-shadow:0 0 8px #d78c2c44}
+.notice{
+  color:#ffedbd;
+  background:linear-gradient(110deg,rgba(66,43,8,.96),rgba(105,68,12,.92));
+  border-color:#d9a842;
+  box-shadow:0 0 14px #d99a3b55,inset 0 0 16px #ffe9a012;
+}
+input,select,textarea{
+  color:#fff0c8;background:rgba(28,18,5,.88);
+  border-color:#b98b35;box-shadow:inset 0 0 10px #ffcf5710;
+}
+input::placeholder,textarea::placeholder{color:#bba16d}
+input:focus,select:focus,textarea:focus{
+  outline:1px solid #fff0ae;border-color:#ffe18a;
+  box-shadow:0 0 0 3px #ffda6922,0 0 18px #ffca5d88;
+}
+button{
+  color:#fff1c2;background:linear-gradient(110deg,#67430d,#a87519);
+  border-color:#f5d47c;box-shadow:0 0 10px #e6aa3d77;
+}
+button:hover{box-shadow:0 0 18px #ffe18aaa,0 0 28px #d68a2f77}
+button.gold,.heaven-login{
+  color:#382304!important;
+  background:linear-gradient(105deg,#fff0ae,#e9ae35 48%,#fff0b0)!important;
+  border:1px solid #fff3c4!important;
+  box-shadow:0 0 13px #ffe18aaa,0 0 28px #d68a2f88!important;
+}
+button.light{color:#ffedbd;background:linear-gradient(110deg,#49300a,#795015);border-color:#d8ad55}
+button.danger{color:#fff;background:linear-gradient(110deg,#742d18,#a64b24);border-color:#ffc078}
+.total{
+  background:linear-gradient(140deg,rgba(63,42,9,.96),rgba(99,65,13,.95));
+  border-color:#dcae4f;box-shadow:inset 0 0 18px #ffdf8112,0 0 12px #e4ad4b44;
+}
+.total span{color:#e6cc91}
+.total.plus strong{color:#d4ffb0;text-shadow:0 0 12px #8cdb55}
+.total.minus strong{color:#ffb7a8;text-shadow:0 0 12px #ff755f}
+.entry{
+  color:#fff0c7;background:linear-gradient(120deg,#49300b,#63420e);
+  border-color:#9d762b;border-left-color:#b9f3a0;
+  box-shadow:0 0 10px #e3ac4b22;
+}
+.entry.minus{border-left-color:#ff9b82}
+.entry small{color:#e4ca91}
+.entry .value{color:#d4ffb0;text-shadow:0 0 8px #8cdb55}
+.entry.minus .value{color:#ffb7a8;text-shadow:0 0 8px #ff755f}
+.empty{color:#d4bd87;border-color:#9c7735;background:#25180488}
+.loghead .count,.foot{color:#d7bd87}
+.msg.good{color:#d4ffb0}.msg.bad,.login-error{color:#ffb7a8}
+.menu-bar{
+  border-color:#f0cb6b;
+  background:linear-gradient(100deg,#392406,#765016,#4b2e08);
+  box-shadow:0 0 16px #e7b64e77,inset 0 0 16px #ffe7a018;
+}
+.menu-bar strong{color:#fff0b0;text-shadow:0 0 10px #ffcb55}
+.login-screen{
+  background:
+    radial-gradient(ellipse at 50% 110%,rgba(255,222,140,.3),transparent 34%),
+    radial-gradient(ellipse at 15% 18%,rgba(255,196,75,.18),transparent 32%),
+    radial-gradient(ellipse at 85% 22%,rgba(255,232,156,.15),transparent 34%),
+    linear-gradient(145deg,#160e04 0%,#51340a 42%,#1d1204 100%);
+}
+.login-card{
+  color:#fff0bd;
+  border-color:#ffe18a;
+  background:linear-gradient(145deg,rgba(56,35,7,.94),rgba(104,68,13,.9) 55%,rgba(43,28,5,.94));
+  box-shadow:0 0 14px #ffdc77aa,0 0 40px #e6a83f88,0 0 90px #f6d47744,inset 0 0 28px #ffe9a012;
+}
+.login-card h2{color:#fff0b0;text-shadow:0 0 8px #fff0b0,0 0 22px #ffc84c}
+.login-card .heaven-subtitle,.heaven-kicker,.heaven-foot{color:#f2d58d;text-shadow:0 0 12px #e6a83f}
+.login-card label{color:#ffe5a5}
+.login-card input{color:#fff4d5;background:rgba(30,19,4,.82);border-color:#e2b64f;box-shadow:0 0 12px #e4ad4b44}
+.login-card input:focus{outline:2px solid #fff0ae;box-shadow:0 0 0 4px #ffe18a22,0 0 22px #ffcf6b99}
+.heaven-emblem{color:#fff0b0;text-shadow:0 0 8px #fff,0 0 20px #ffda69,0 0 42px #d98518}
+.heaven-divider:before,.heaven-divider:after{background:linear-gradient(90deg,transparent,#ffe7a0,#d88e27,#ffe7a0,transparent)}
+@keyframes goldShimmer{
+  0%{background-position:0% 50%;filter:brightness(.95)}
+  100%{background-position:200% 50%;filter:brightness(1.2)}
+}
+header,.panel,.login-card,.menu-bar,.ultra-ticker,.version-ultra{
+  background-size:220% 220%;
+  animation:goldShimmer 9s ease-in-out infinite alternate;
+}
+@media(prefers-reduced-motion:reduce){header,.panel,.login-card,.menu-bar,.ultra-ticker,.version-ultra{animation:none}}
+
+
+/* Performance tuning: reduce repaint-heavy effects on phones and slower devices */
+.login-screen:before,.login-screen:after{
+  animation:none!important;
+  filter:none!important;
+  opacity:.12;
+}
+.login-card,.panel,.menu-bar,.version-ultra,header{
+  animation:none!important;
+  background-size:auto!important;
+}
+.login-card{
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  box-shadow:0 8px 28px rgba(0,0,0,.35),0 0 14px rgba(230,168,63,.34)!important;
+}
+.panel{
+  box-shadow:0 5px 18px rgba(0,0,0,.22),0 0 7px rgba(230,170,61,.24)!important;
+}
+header{box-shadow:0 4px 18px rgba(0,0,0,.28),0 0 10px rgba(255,207,85,.35)!important}
+.menu-bar,.version-ultra{box-shadow:0 0 9px rgba(230,170,61,.3)!important}
+.panel:before{box-shadow:none!important}
+button{transition:filter .12s ease!important}
+button:hover{transform:none!important}
+.entry{box-shadow:none!important}
+.ultra-ticker{box-shadow:0 0 8px rgba(244,200,94,.35)!important}
+.ticker-track{will-change:transform}
+.log-limit-note{
+  display:block;margin-top:10px;padding:8px 10px;border-radius:8px;
+  color:#f2d58d;background:rgba(20,13,4,.45);font-size:11px;
+}
+@media(max-width:600px){
+  .wrap{margin:14px auto;padding:0 10px}
+  .panel{padding:14px}
+  .grid,.logs{gap:12px}
+  .ultra-ticker{margin-bottom:12px}
+  .ticker-track{animation-duration:38s}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+
+
+/* V2007: advanced ledger management */
+.v20-dashboard,.v20-tools{margin:18px 0}
+.v20-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.v20-totals .total{min-width:0}
+.v20-pagination{align-items:center;justify-content:center;margin:14px 0}
+.v20-pagination #pageInfo{padding:8px 12px}
+.log-limit-note{display:block;padding:10px;color:#b9a56c;text-align:center}
+.record-actions{justify-content:flex-end;margin-top:10px;gap:8px}.record-actions button{padding:7px 12px;font-size:12px}
+@media(max-width:650px){.v20-totals{grid-template-columns:1fr}.v20-pagination{flex-wrap:wrap}}
+
+</style></head>
+<body>
+<section class="login-screen" id="loginScreen" aria-label="Menu chính và đăng nhập">
+  <div class="heaven-rays" aria-hidden="true"></div>
+  <div class="login-card">
+    <div class="heaven-emblem">✧</div>
+    <div class="heaven-kicker">✦ CỔNG TIÊN CẢNH ✦</div>
+    <h2>MENU CHÍNH</h2>
+    <p class="heaven-subtitle">CÔNG ĐỨC &amp; PHƯỚC ĐỨC</p>
+    <div class="heaven-divider"><span>✧</span></div>
+    <label for="accessKey">KEY TRUY CẬP DUY NHẤT</label>
+    <input id="accessKey" type="password" autocomplete="off" placeholder="✦  Nhập key truy cập  ✦">
+    <div class="actions"><button class="gold heaven-login" id="loginBtn" style="width:100%">✧ &nbsp; ĐĂNG NHẬP &nbsp; ✧</button></div>
+    <div class="login-error" id="loginError" role="status"></div><div id="lockStatus" aria-live="polite" style="font-size:13px;color:#e8dcff;min-height:20px"></div>
+    <div class="heaven-foot">✦ ÁNH SÁNG · AN LÀNH · TỊNH TÂM ✦</div>
+  </div>
+</section>
+<header><div class="mark">✦</div><h1>SỔ CÔNG ĐỨC & PHƯỚC ĐỨC</h1>
+<div class="version-ultra">✦ V2007 – GOLDEN DIVINE ETERNAL EMPEROR ✦ <span>ETERNAL GOLDEN EDITION</span></div><p>Ghi nhận các khoản cộng và trừ trong một sổ theo dõi</p></header>
+<main class="wrap" id="appMain" hidden>
+<div class="ultra-ticker" role="region" aria-label="Thông điệp chạy ngang">
+  <div class="ticker-track" aria-hidden="true">
+    <span>✦ V2007 – GOLDEN DIVINE ETERNAL EMPEROR ✦ ETERNAL GOLDEN EDITION ✦ CỔNG TIÊN CẢNH HOÀNG KIM ✦ CÔNG ĐỨC &amp; PHƯỚC ĐỨC ✦ AN LÀNH · TỊNH TÂM · HƯỚNG THIỆN ✦ &nbsp;&nbsp;&nbsp;</span>
+    <span>✦ V2007 – GOLDEN DIVINE ETERNAL EMPEROR ✦ ETERNAL GOLDEN EDITION ✦ CỔNG TIÊN CẢNH HOÀNG KIM ✦ CÔNG ĐỨC &amp; PHƯỚC ĐỨC ✦ AN LÀNH · TỊNH TÂM · HƯỚNG THIỆN ✦ &nbsp;&nbsp;&nbsp;</span>
+  </div>
+</div>
+<div class="menu-bar"><strong>✦ MENU CHÍNH · SỔ CÔNG ĐỨC & PHƯỚC ĐỨC</strong><button class="light" id="logoutBtn" type="button">Đăng xuất</button></div>
+<div class="notice"><b>Lưu ý:</b> Đây là công cụ ghi chép cá nhân, không xác minh lỗi, không đưa ra phán quyết và không tự động áp dụng hình phạt cho bất kỳ ai.</div>
+<div class="grid">
+<section class="panel"><h2>Thông tin danh sách</h2><div class="fields">
+<div class="field full"><label for="name">Tên</label><input id="name" maxlength="120" placeholder="Nhập tên"></div>
+<div class="field"><label for="hamlet">Ấp</label><input id="hamlet" maxlength="120" placeholder="Tên ấp"></div>
+<div class="field"><label for="commune">Xã</label><input id="commune" maxlength="120" placeholder="Tên xã"></div>
+<div class="field"><label for="province">Tỉnh</label><input id="province" maxlength="120" placeholder="Tên tỉnh"></div>
+<div class="field"><label for="country">Quốc gia (195 nước)</label><select id="country"></select></div>
+</div></section>
+<section class="panel"><h2>Ghi nhận cộng / trừ</h2><div class="fields">
+<div class="field"><label for="kind">Hạng mục</label><select id="kind"><option value="cong">Công Đức</option><option value="phuoc">Phước Đức</option></select></div>
+<div class="field"><label for="operation">Hình thức</label><select id="operation"><option value="plus">+ Cộng</option><option value="minus">− Trừ</option></select></div>
+<div class="field full"><label for="amount">Số lượng (không giới hạn chữ số)</label><input id="amount" class="amount" inputmode="numeric" autocomplete="off" placeholder="Ví dụ: 150000000000000000000"></div>
+<div class="field full"><label for="reason">Nội dung ghi chú</label><textarea id="reason" rows="2" maxlength="500" placeholder="Ghi chú nội dung"></textarea></div>
+</div><div class="actions"><button class="gold" id="save">Lưu ghi nhận</button><button class="light" id="clearForm" type="button">Xóa nội dung nhập</button></div><div id="message" class="msg" role="status"></div>
+<div class="totals"><div class="total plus"><span>Tổng đã cộng</span><strong id="plusTotal">0</strong></div><div class="total minus"><span>Tổng đã trừ</span><strong id="minusTotal">0</strong></div></div>
+</section></div>
+
+<section class="panel v20-dashboard">
+  <h2>✦ ĐẠI ĐIỆN THỐNG KÊ V20</h2>
+  <div class="totals v20-totals">
+    <div class="total"><span>Số dư Công Đức</span><strong id="meritBalance">0</strong></div>
+    <div class="total"><span>Số dư Phước Đức</span><strong id="blessingBalance">0</strong></div>
+    <div class="total"><span>Tổng số ghi nhận</span><strong id="recordCount">0</strong></div>
+  </div>
+</section>
+<section class="panel v20-tools">
+  <h2>✦ TRA CỨU &amp; QUẢN LÝ NHẬT KÝ</h2>
+  <div class="fields">
+    <div class="field full"><label for="searchRecords">Tìm kiếm theo tên, địa chỉ hoặc ghi chú</label><input id="searchRecords" placeholder="Nhập từ khóa để tìm kiếm..."></div>
+    <div class="field"><label for="filterKind">Lọc hạng mục</label><select id="filterKind"><option value="all">Tất cả hạng mục</option><option value="cong">Công Đức</option><option value="phuoc">Phước Đức</option></select></div>
+    <div class="field"><label for="filterOperation">Lọc hình thức</label><select id="filterOperation"><option value="all">Cộng và trừ</option><option value="plus">Chỉ cộng</option><option value="minus">Chỉ trừ</option></select></div>
+    <div class="field"><label for="pageSize">Số dòng mỗi trang</label><select id="pageSize"><option value="10">10</option><option value="25" selected>25</option><option value="50">50</option><option value="100">100</option></select></div>
+  </div>
+  <div class="actions" style="margin-top:12px">
+    <button class="light" id="resetFilters" type="button">Đặt lại bộ lọc</button>
+    <button class="light" id="importBackup" type="button">Khôi phục bản sao JSON</button><button class="light" id="exportCsv" type="button">Xuất CSV</button>
+    <input id="backupFile" type="file" accept="application/json,.json" hidden>
+  </div>
+  <div id="filterStatus" class="msg" role="status"></div><div class="msg">V2007: Có thể sửa hoặc xóa từng ghi nhận. Mọi thay đổi chỉ tác động dữ liệu lưu trên thiết bị này.</div>
+</section>
+<div class="logs">
+<section class="panel"><div class="loghead"><h2>＋ Nhật ký cộng</h2><span class="count" id="plusCount">0 mục</span></div><div id="plusLog"><div class="empty">Chưa có ghi nhận cộng.</div></div></section>
+<section class="panel"><div class="loghead"><h2>− Nhật ký trừ</h2><span class="count" id="minusCount">0 mục</span></div><div id="minusLog"><div class="empty">Chưa có ghi nhận trừ.</div></div></section>
+</div>
+<div class="actions v20-pagination"><button class="light" id="prevPage" type="button">← Trang trước</button><span id="pageInfo" class="count">Trang 1/1</span><button class="light" id="nextPage" type="button">Trang sau →</button></div>
+<div class="actions" style="justify-content:flex-end;margin-top:18px"><button class="light" id="export">Xuất bản sao JSON</button><button class="danger" id="erase">Xóa toàn bộ dữ liệu trên thiết bị</button></div>
+<div class="foot">Dữ liệu được lưu trong bộ nhớ trình duyệt trên thiết bị này. Hãy xuất bản sao định kỳ để tránh mất dữ liệu.</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const ACCESS_KEY='Khangpanh68';
+const loginScreen=$('loginScreen'), appMain=$('appMain');
+// Khóa tăng dần theo cấp số nhân: 1, 2, 4, 8, 16 phút sau mỗi lần nhập sai.
+let failedAttempts=Number(localStorage.getItem('ledgerFailedAttempts')||0);
+let lockUntil=Number(localStorage.getItem('ledgerLockUntil')||0);
+let lockTicker=null;
+const lockMinutes=attempt=>60*Math.pow(2,Math.max(0,attempt-1));
+function updateLockUI(){const remaining=Math.max(0,lockUntil-Date.now());const locked=remaining>0;$('loginBtn').disabled=locked;$('accessKey').disabled=locked;$('loginBtn').textContent=locked?'Đang bị khóa':'Đăng nhập';if(locked){const sec=Math.ceil(remaining/1000);const mm=Math.floor(sec/60),ss=sec%60;$('lockStatus').textContent=`Đã khóa đăng nhập. Vui lòng chờ ${mm}:${String(ss).padStart(2,'0')} nữa.`;}else{$('lockStatus').textContent=failedAttempts?`Số lần nhập sai đã ghi nhận: ${failedAttempts}. Lần sai tiếp theo sẽ khóa ${lockMinutes(failedAttempts+1)/60} phút.`:'';if(lockUntil){lockUntil=0;localStorage.removeItem('ledgerLockUntil');}}}
+function login(){
+  const enteredKey=$('accessKey').value.trim();
+  // Luôn kiểm tra KEY chính xác trước; thời gian khóa chỉ ngăn các lần thử sai tiếp theo.
+  if(enteredKey===ACCESS_KEY){
+    failedAttempts=0;lockUntil=0;
+    localStorage.removeItem('ledgerFailedAttempts');
+    localStorage.removeItem('ledgerLockUntil');
+    loginScreen.hidden=true;
+    loginScreen.style.display='none';
+    appMain.hidden=false;
+    appMain.style.display='block';
+    $('loginError').textContent='';
+    $('lockStatus').textContent='';
+    $('accessKey').value='';
+    return;
+  }
+  if(Date.now()<lockUntil){updateLockUI();return;}
+  failedAttempts++;
+  localStorage.setItem('ledgerFailedAttempts',String(failedAttempts));
+  const minutes=lockMinutes(failedAttempts);
+  lockUntil=Date.now()+minutes*1000;
+  localStorage.setItem('ledgerLockUntil',String(lockUntil));
+  $('loginError').textContent=`Key không đúng. Lần sai thứ ${failedAttempts}: khóa ${minutes} giây.`;
+  $('accessKey').value='';
+  updateLockUI();
+}
+$('loginBtn').addEventListener('click',login);$('accessKey').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
+$('logoutBtn').addEventListener('click',()=>{appMain.hidden=true;appMain.style.display='';loginScreen.hidden=false;loginScreen.style.display='grid';$('accessKey').value='';$('loginError').textContent='';$('accessKey').disabled=false;$('loginBtn').disabled=false;updateLockUI();$('accessKey').focus()});
+updateLockUI();lockTicker=setInterval(updateLockUI,1000);
+const countries=`Afghanistan|Albania|Algeria|Andorra|Angola|Antigua và Barbuda|Argentina|Armenia|Australia|Áo|Azerbaijan|Bahamas|Bahrain|Bangladesh|Barbados|Belarus|Bỉ|Belize|Benin|Bhutan|Bolivia|Bosnia và Herzegovina|Botswana|Brazil|Brunei|Bulgaria|Burkina Faso|Burundi|Cabo Verde|Campuchia|Cameroon|Canada|Cộng hòa Trung Phi|Chad|Chile|Trung Quốc|Colombia|Comoros|Cộng hòa Congo|Costa Rica|Croatia|Cuba|Cyprus|Czechia|Côte d’Ivoire|CHDC Congo|Đan Mạch|Djibouti|Dominica|Cộng hòa Dominica|Ecuador|Ai Cập|El Salvador|Guinea Xích Đạo|Eritrea|Estonia|Eswatini|Ethiopia|Fiji|Phần Lan|Pháp|Gabon|Gambia|Georgia|Đức|Ghana|Hy Lạp|Grenada|Guatemala|Guinea|Guinea-Bissau|Guyana|Haiti|Honduras|Hungary|Iceland|Ấn Độ|Indonesia|Iran|Iraq|Ireland|Israel|Ý|Jamaica|Nhật Bản|Jordan|Kazakhstan|Kenya|Kiribati|Kuwait|Kyrgyzstan|Lào|Latvia|Lebanon|Lesotho|Liberia|Libya|Liechtenstein|Litva|Luxembourg|Madagascar|Malawi|Malaysia|Maldives|Mali|Malta|Quần đảo Marshall|Mauritania|Mauritius|Mexico|Micronesia|Moldova|Monaco|Mông Cổ|Montenegro|Morocco|Mozambique|Myanmar|Namibia|Nauru|Nepal|Hà Lan|New Zealand|Nicaragua|Niger|Nigeria|Triều Tiên|Bắc Macedonia|Na Uy|Oman|Pakistan|Palau|Palestine|Panama|Papua New Guinea|Paraguay|Peru|Philippines|Ba Lan|Bồ Đào Nha|Qatar|Romania|Nga|Rwanda|Saint Kitts và Nevis|Saint Lucia|Saint Vincent và Grenadines|Samoa|San Marino|São Tomé và Príncipe|Ả Rập Xê Út|Senegal|Serbia|Seychelles|Sierra Leone|Singapore|Slovakia|Slovenia|Quần đảo Solomon|Somalia|Nam Phi|Hàn Quốc|Nam Sudan|Tây Ban Nha|Sri Lanka|Sudan|Suriname|Thụy Điển|Thụy Sĩ|Syria|Tajikistan|Tanzania|Thái Lan|Đông Timor|Togo|Tonga|Trinidad và Tobago|Tunisia|Thổ Nhĩ Kỳ|Turkmenistan|Tuvalu|Uganda|Ukraine|Các Tiểu vương quốc Ả Rập Thống nhất|Vương quốc Anh|Hoa Kỳ|Uruguay|Uzbekistan|Vanuatu|Venezuela|Việt Nam|Yemen|Zambia|Zimbabwe|Tòa Thánh (Vatican)`.split('|');
+const blocked=[
+'Nguyễn Duy Khang','Nguyễn Thị Hường','Đinh Thị Anh Thư',
+'Phạm Đặng Hồng Anh','Phạm Văn Minh','Đặng Thị Hồng Lạc','Đặng Hữu Hòa',
+'Đặng Thị Họp','Triệu Thị Nuôi','Nguyễn Văn Cộng','Huỳnh Thị Đồng',
+'Phạm Minh Tâm','Phạm Thị Vân','Nguyễn Văn Hùng','Nguyễn Văn Tùng',
+'Huỳnh Thị Mộng Thúy','Lê Đông Xuân','Hồ Văn Khang','Lê Nguyễn Tường Vy',
+'Lê Duy Sang','Mai Thanh Sang','Hồ Thế Văn','Phùng Thanh Độ','Tô Lâm','Dương Ái Vy',
+'Nguyễn Khắc Đồng','Phạm Đặng Phương Anh','Nguyễn Hải Đăng',
+'Nguyễn Anh Khoa','Nguyễn Thị Trà My','Đinh Anh Kiệt',
+'Trần Thanh Tùng','Lê Hồng Quyến','Châu Tường Vy',
+'Nguyễn Nhật Duy','Nguyễn Văn Sơn',
+'Nguyễn Thị Sen','Nguyễn Thị Tím','Nguyễn Thị Nâu','Nguyễn Hoài An'
+];let records=[];
+try{records=JSON.parse(localStorage.getItem('meritLedgerV1')||'[]');if(!Array.isArray(records))records=[]}catch{records=[]}
+countries.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;$('country').append(o)});$('country').value='Việt Nam';
+const fmt=n=>{try{return BigInt(n||'0').toLocaleString('vi-VN')}catch{return n}};const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function persist(){localStorage.setItem('meritLedgerV1',JSON.stringify(records));render()}
+let currentPage=1;
+let editingRecordId=null;
+function render(){
+  let plusTotal=0n,minusTotal=0n,merit=0n,blessing=0n;
+  for(const r of records){
+    const amount=BigInt(r.amount||'0');
+    if(r.operation==='plus'){plusTotal+=amount;if(r.kind==='cong')merit+=amount;else blessing+=amount;}
+    else{minusTotal+=amount;if(r.kind==='cong')merit-=amount;else blessing-=amount;}
+  }
+  $('plusTotal').textContent=fmt(plusTotal.toString());
+  $('minusTotal').textContent=fmt(minusTotal.toString());
+  $('meritBalance').textContent=fmt(merit.toString());
+  $('blessingBalance').textContent=fmt(blessing.toString());
+  $('recordCount').textContent=fmt(String(records.length));
+  $('plusCount').textContent=records.filter(r=>r.operation==='plus').length+' mục';
+  $('minusCount').textContent=records.filter(r=>r.operation==='minus').length+' mục';
+
+  const q=($('searchRecords')?.value||'').trim().toLocaleLowerCase('vi');
+  const kind=$('filterKind')?.value||'all';
+  const op=$('filterOperation')?.value||'all';
+  const filtered=records.filter(r=>{
+    const hay=[r.name,r.hamlet,r.commune,r.province,r.country,r.reason,r.date].join(' ').toLocaleLowerCase('vi');
+    return (!q||hay.includes(q))&&(kind==='all'||r.kind===kind)&&(op==='all'||r.operation===op);
+  });
+  const pageSize=Number($('pageSize')?.value||25);
+  const pageCount=Math.max(1,Math.ceil(filtered.length/pageSize));
+  currentPage=Math.min(currentPage,pageCount);
+  const pageRows=filtered.slice((currentPage-1)*pageSize,currentPage*pageSize);
+  const plus=pageRows.filter(r=>r.operation==='plus');
+  const minus=pageRows.filter(r=>r.operation==='minus');
+  for(const [id,arr,opName] of [['plusLog',plus,'plus'],['minusLog',minus,'minus']]){
+    const el=$(id);
+    el.innerHTML=arr.length?arr.map(r=>`<article class="entry ${opName==='minus'?'minus':''}"><strong>${safe(r.name)}</strong><small>${safe([r.hamlet,r.commune,r.province,r.country].filter(Boolean).join(' · '))}</small><small>${safe(r.date)} · ${safe(r.kind==='cong'?'Công Đức':'Phước Đức')}</small><div class="value">${opName==='plus'?'+':'−'}${fmt(r.amount)}</div>${r.reason?`<small>${safe(r.reason)}</small>`:''}<div class="actions record-actions"><button class="light" type="button" data-edit-record="${safe(String(r.id))}">Sửa</button><button class="danger" type="button" data-delete-record="${safe(String(r.id))}">Xóa</button></div></article>`).join(''):'<div class="empty">Không có ghi nhận phù hợp ở trang này.</div>';
+  }
+  $('pageInfo').textContent=`Trang ${currentPage}/${pageCount} · ${filtered.length} kết quả`;
+  $('prevPage').disabled=currentPage<=1;
+  $('nextPage').disabled=currentPage>=pageCount;
+  $('filterStatus').textContent=`Đang hiển thị ${pageRows.length} / ${filtered.length} kết quả phù hợp. Tổng thống kê luôn tính trên toàn bộ dữ liệu.`;
+}
+$('save').onclick=()=>{
+  const name=$('name').value.trim(),amount=$('amount').value.trim().replace(/[\s,._]/g,'');
+  if(!name){show('Vui lòng nhập tên.',true);return}
+  const normalized=name.normalize('NFC').toLocaleLowerCase('vi');
+  if(blocked.some(n=>normalized===n.normalize('NFC').toLocaleLowerCase('vi'))){show('Tên này nằm trong danh sách bị chặn, không thể ghi.',true);return}
+  if(!/^\d+$/.test(amount)||BigInt(amount)<=0n){show('Số lượng phải là số nguyên dương.',true);return}
+  const entry={name,hamlet:$('hamlet').value.trim(),commune:$('commune').value.trim(),province:$('province').value.trim(),country:$('country').value,kind:$('kind').value,operation:$('operation').value,amount,reason:$('reason').value.trim()};
+  if(editingRecordId){
+    const idx=records.findIndex(r=>String(r.id)===String(editingRecordId));
+    if(idx>=0)records[idx]={...records[idx],...entry,updatedAt:new Date().toISOString()};
+    editingRecordId=null;$('save').textContent='Lưu ghi nhận';show('Đã cập nhật ghi nhận.',false);
+  }else{
+    records.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),...entry,date:new Date().toLocaleString('vi-VN')});
+    show('Đã lưu ghi nhận trên thiết bị này.',false);
+  }
+  persist();['name','hamlet','commune','province','amount','reason'].forEach(id=>$(id).value='');
+};
+function show(t,bad){$('message').textContent=t;$('message').className='msg '+(bad?'bad':'good')}
+$('clearForm').onclick=()=>{editingRecordId=null;$('save').textContent='Lưu ghi nhận';['name','hamlet','commune','province','amount','reason'].forEach(id=>$(id).value='');show('',false)};
+document.addEventListener('click',e=>{
+  const edit=e.target.closest('[data-edit-record]'),del=e.target.closest('[data-delete-record]');
+  if(edit){
+    const r=records.find(x=>String(x.id)===edit.dataset.editRecord);if(!r)return;
+    editingRecordId=r.id;
+    $('name').value=r.name||'';$('hamlet').value=r.hamlet||'';$('commune').value=r.commune||'';$('province').value=r.province||'';
+    $('country').value=r.country||$('country').value;$('kind').value=r.kind||'cong';$('operation').value=r.operation||'plus';
+    $('amount').value=r.amount||'';$('reason').value=r.reason||'';
+    $('save').textContent='Cập nhật ghi nhận';$('name').focus();show('Đang sửa ghi nhận. Chọn “Cập nhật ghi nhận” để lưu thay đổi.',false);
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  if(del){
+    const r=records.find(x=>String(x.id)===del.dataset.deleteRecord);if(!r)return;
+    if(confirm(`Xóa ghi nhận của "${r.name}"?`)){
+      records=records.filter(x=>String(x.id)!==String(r.id));
+      if(String(editingRecordId)===String(r.id)){editingRecordId=null;$('save').textContent='Lưu ghi nhận'}
+      persist();show('Đã xóa ghi nhận.',false);
+    }
+  }
+});
+$('exportCsv').onclick=()=>{
+  const cols=['id','name','hamlet','commune','province','country','kind','operation','amount','reason','date'];
+  const quote=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const csv='\ufeff'+[cols.join(','),...records.map(r=>cols.map(k=>quote(r[k])).join(','))].join('\r\n');
+  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download='so-cong-duc-phuoc-duc-v2007.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),records},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='so-cong-duc-phuoc-duc.json';a.click();URL.revokeObjectURL(a.href)};
+$('erase').onclick=()=>{if(confirm('Xóa toàn bộ nhật ký đã lưu trên thiết bị này? Thao tác không thể hoàn tác.')){records=[];persist();show('Đã xóa dữ liệu trên thiết bị.',false)}};
+['searchRecords','filterKind','filterOperation','pageSize'].forEach(id=>$(id).addEventListener(id==='searchRecords'?'input':'change',()=>{currentPage=1;render()}));
+$('resetFilters').onclick=()=>{$('searchRecords').value='';$('filterKind').value='all';$('filterOperation').value='all';$('pageSize').value='25';currentPage=1;render()};
+$('prevPage').onclick=()=>{currentPage=Math.max(1,currentPage-1);render()};
+$('nextPage').onclick=()=>{currentPage++;render()};
+$('importBackup').onclick=()=>$('backupFile').click();
+$('backupFile').addEventListener('change',async e=>{
+  const file=e.target.files?.[0];if(!file)return;
+  try{
+    const data=JSON.parse(await file.text());
+    const incoming=Array.isArray(data)?data:data.records;
+    if(!Array.isArray(incoming))throw new Error('Tệp không chứa danh sách records hợp lệ.');
+    const valid=incoming.every(r=>r&&typeof r.name==='string'&&/^\d+$/.test(String(r.amount))&&['plus','minus'].includes(r.operation)&&['cong','phuoc'].includes(r.kind));
+    if(!valid)throw new Error('Dữ liệu có bản ghi không hợp lệ.');
+    if(!confirm(`Tìm thấy ${incoming.length} ghi nhận. Khôi phục sẽ thay thế dữ liệu hiện tại trên thiết bị. Tiếp tục?`))return;
+    records=incoming.map(r=>({...r,amount:String(r.amount)}));
+    persist();currentPage=1;show('Đã khôi phục bản sao JSON thành công.',false);
+  }catch(err){show('Không thể khôi phục: '+err.message,true)}
+  finally{$('backupFile').value=''}
+});
+render();
+</script></body></html>

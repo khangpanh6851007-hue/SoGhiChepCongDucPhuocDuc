@@ -1,17 +1,21 @@
 # V2007 – GOLDEN DIVINE ETERNAL EMPEROR
 
-Website sổ ghi chép Công Đức và Phước Đức, giao diện hoàng kim.
+## Thông tin website
+
+- **Dành riêng cho:** Nguyễn Duy Khang
+- **Tên thường gọi:** Cọp
+- **Trạng thái hiển thị:** PHÊ DUYỆT
+
+Website sổ ghi chép Công Đức và Phước Đức với giao diện hoàng kim.
 
 ## Triển khai lên GitHub Pages
 
-1. Tạo một repository GitHub mới.
-2. Đưa các tệp của website vào thư mục gốc repository:
-   - `index.html` — tệp website chính (đổi tên tệp HTML V2007 thành `index.html`).
-   - `README.md`
-   - `.github/workflows/deploy.yml`
-3. Vào **Settings → Pages** và chọn **GitHub Actions** làm nguồn triển khai.
-4. Commit và push các tệp lên nhánh `main`.
-5. Mở tab **Actions** để theo dõi quá trình triển khai. Khi workflow thành công, website sẽ được xuất bản tại địa chỉ GitHub Pages của repository.
+1. Tạo repository GitHub.
+2. Đổi tên tệp website V2007 thành `index.html` và đặt tại thư mục gốc.
+3. Đặt `README.md` tại thư mục gốc.
+4. Đặt workflow tại `.github/workflows/deploy.yml`.
+5. Trong **Settings → Pages**, chọn **GitHub Actions** làm nguồn triển khai.
+6. Push các tệp lên nhánh `main`, sau đó kiểm tra tab **Actions**.
 
 ## Tính năng
 
@@ -19,16 +23,16 @@ Website sổ ghi chép Công Đức và Phước Đức, giao diện hoàng kim.
 - Thống kê số dư và tổng số ghi nhận.
 - Tìm kiếm, lọc và phân trang nhật ký.
 - Sửa hoặc xóa từng ghi nhận.
-- Xuất CSV và sao lưu/khôi phục JSON.
+- Xuất CSV, sao lưu và khôi phục JSON.
 - Lưu dữ liệu cục bộ bằng trình duyệt (`localStorage`).
 
-## Lưu ý dữ liệu và bảo mật
+## Lưu ý
 
-- Dữ liệu được lưu trên trình duyệt của thiết bị đang sử dụng; website tĩnh không tự đồng bộ dữ liệu giữa các thiết bị.
-- Hãy xuất bản sao JSON định kỳ và trước khi xóa dữ liệu trình duyệt.
-- Không đưa thông tin cá nhân nhạy cảm lên repository công khai.
-- Cơ chế KEY trong website tĩnh chỉ là lớp giao diện, không phải xác thực an toàn phía máy chủ. Không dùng để bảo vệ dữ liệu bí mật.
-- GitHub Pages chỉ lưu trữ và phân phối website tĩnh; workflow này không tạo máy chủ hoặc cơ sở dữ liệu.
+- Dữ liệu được lưu trên trình duyệt của thiết bị hiện tại, không tự đồng bộ giữa các thiết bị.
+- Nên xuất bản sao JSON định kỳ.
+- Không đưa thông tin cá nhân nhạy cảm vào repository công khai.
+- KEY được kiểm tra ở phía trình duyệt, không phải cơ chế xác thực an toàn phía máy chủ.
+- Dòng “PHÊ DUYỆT” là nội dung hiển thị do người quản lý website cung cấp, không phải xác nhận pháp lý hoặc chứng nhận của GitHub.
 
 ## Cấu trúc repository
 
